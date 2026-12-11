@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Literature and Languages Club · Amity University Hyderabad</title>
+<meta name="claude:search" content="Single-page website for the Literature and Languages Club at Amity University Hyderabad. Visitors read about the club, browse proposed activities on a shelf of book spines, see the club's plans and find out how to join. Styled like a vintage literary journal with ivory paper, burgundy and sage accents; a dark academia look in dark mode.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Karla:wght@400;500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5eddc; --paper2:#ede2cb; --ink:#2f2823; --brown:#5b4636; --wine:#7a2e3b; --sage:#7f9272; --sage-d:#56684d; --line:#c9b894;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif; --sans:'Karla',system-ui,-apple-system,'Segoe UI',sans-serif; --hand:'Caveat','Segoe Script',cursive;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#1f1916; --paper2:#2a221d; --ink:#eadfcc; --brown:#c4b199; --wine:#d98592; --sage:#a3b596; --sage-d:#a3b596; --line:#4a3d33; color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#1f1916; --paper2:#2a221d; --ink:#eadfcc; --brown:#c4b199; --wine:#d98592; --sage:#a3b596; --sage-d:#a3b596; --line:#4a3d33; color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:100%}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.08rem/1.7 var(--sans);overflow-x:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);color:var(--wine)}
+p{margin:0 0 1em;max-width:58ch}
+em,.it{font-family:var(--serif);font-style:italic;font-size:1.12em}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.hand{font-family:var(--hand);font-weight:500;color:var(--wine);font-size:1.5rem;line-height:1.1}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .3s,box-shadow .3s}
+nav.s{background:color-mix(in srgb,var(--paper) 94%,transparent);box-shadow:0 1px 0 var(--line);backdrop-filter:blur(6px)}
+.nb{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.3rem;font-weight:600;text-decoration:none;color:var(--wine);font-style:italic}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;font-size:.98rem;position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--sage);opacity:.45;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:inherit;padding:6px 14px;border-radius:99px;cursor:pointer}
+@media(max-width:760px){
+  .menu{display:block}
+  .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--paper);border-bottom:1px solid var(--line);display:none;padding:8px 24px 16px}
+  .links.o{display:flex}.links a{display:block;padding:12px 0}
+}
+
+/* hero */
+#top{min-height:100svh;display:flex;align-items:center;padding:110px 0 60px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,7.4vw,5.9rem);color:var(--ink);letter-spacing:-.01em}
+.hero h1 i{color:var(--wine)}
+.hero p.lead{margin:24px 0 32px;font-size:1.2rem;color:var(--brown)}
+.btn{display:inline-block;background:var(--wine);color:var(--paper);padding:14px 30px;border-radius:99px 99px 99px 6px;text-decoration:none;font-weight:700;border:0;font-family:var(--sans);font-size:1rem;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:4px 6px 0 var(--sage)}
+.stage{position:relative;max-width:520px;margin:0 auto;width:100%}
+.stage svg{width:100%;height:auto;display:block;overflow:visible}
+.pg-r{transform-origin:230px 0;animation:open 1.3s .3s cubic-bezier(.6,.05,.2,1) both}
+@keyframes open{from{transform:scaleX(-1)}to{transform:scaleX(1)}}
+.note{position:absolute;opacity:0;animation:in .8s forwards}
+.note svg{width:46px;height:20px;display:block;margin-bottom:2px}
+.n1{left:-4%;top:-2%;transform:rotate(-6deg);animation-delay:1.5s}
+.n2{right:-2%;top:44%;transform:rotate(4deg);animation-delay:1.9s}
+.n3{left:6%;bottom:-6%;transform:rotate(-3deg);animation-delay:2.3s}
+@keyframes in{to{opacity:1}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.stage{max-width:420px;margin-top:20px}.n1{left:0}.n2{right:0}}
+
+/* about */
+#about{background:var(--paper2);border-block:1px solid var(--line)}
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+.about h2{margin-bottom:24px}
+.mast{border:1px solid var(--line);padding:28px;background:var(--paper);position:relative;box-shadow:6px 6px 0 var(--sage);transform:rotate(1deg)}
+.mast::before{content:"";position:absolute;inset:6px;border:1px solid var(--line);pointer-events:none}
+.mast h3{font-size:1.5rem;font-style:italic;color:var(--wine);margin-bottom:14px;text-align:center}
+.mast dl{margin:0}.mast dt{font-family:var(--hand);font-size:1.3rem;color:var(--sage-d);line-height:1.1;margin-top:14px}
+.mast dd{margin:0;font-family:var(--serif);font-size:1.35rem}
+.mast small{display:block;font-family:var(--sans);font-size:.85rem;color:var(--brown)}
+.roles{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.roles span{font-family:var(--serif);font-style:italic;font-size:1.2rem;border-bottom:2px solid var(--sage);padding:0 2px}
+@media(max-width:860px){.about{grid-template-columns:1fr;gap:40px}}
+
+/* activities */
+.head{margin-bottom:44px}.head p{color:var(--brown);margin-top:14px}
+.shelf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.spines{display:flex;align-items:flex-end;gap:6px;border-bottom:10px solid var(--brown);padding:0 10px;min-height:340px;overflow:hidden}
+.sp{flex:1;min-width:0;border:0;border-radius:4px 4px 0 0;color:#f5eddc;cursor:pointer;writing-mode:vertical-rl;text-orientation:mixed;font:500 1.05rem/1.2 var(--serif);padding:16px 4px;text-align:left;transition:transform .35s cubic-bezier(.3,1.4,.5,1);position:relative;box-shadow:inset -3px 0 0 rgba(0,0,0,.18),inset 3px 0 0 rgba(255,255,255,.1)}
+.sp:hover{transform:translateY(-12px)}
+.sp[aria-selected=true]{transform:translateY(-34px)}
+.sp::after{content:"";position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(245,237,220,.45)}
+.card{background:#fbf6ea;color:#2f2823;padding:36px 34px 32px;position:relative;border:1px solid var(--line);box-shadow:5px 6px 0 var(--wine);min-height:250px;transform:rotate(-1deg)}
+.card::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;background:var(--sage);opacity:.7;transform:translateX(-50%) rotate(-3deg)}
+.card h3{font-size:2.1rem;color:var(--wine);margin-bottom:12px}
+.card p{margin:0}
+.card .hand{margin-top:18px;color:var(--sage-d)}
+.card.flip{animation:flip .45s}
+@keyframes flip{from{opacity:0;transform:rotate(-1deg) translateY(14px)}to{opacity:1;transform:rotate(-1deg)}}
+@media(max-width:860px){.shelf{grid-template-columns:1fr;gap:36px}.spines{min-height:300px}.sp{font-size:.9rem;padding:12px 2px}}
+
+/* plans */
+#plans{background:var(--paper2);border-block:1px solid var(--line)}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px;position:relative}
+.stp{padding:0 22px 0 0;position:relative}
+.stp::before{content:"";position:absolute;top:19px;left:20px;right:0;border-top:2px dashed var(--sage)}
+.stp:last-child::before{display:none}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--wine);color:var(--paper);display:grid;place-items:center;font-size:1.2rem;position:relative;margin-bottom:18px}
+.stp:nth-child(2) .dot{background:var(--sage-d)}.stp:nth-child(3) .dot{background:var(--brown)}
+.stp h3{font-size:1.8rem;margin-bottom:8px}
+.stp p{font-size:1rem;color:var(--brown)}
+.box{margin-top:60px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;border:2px dashed var(--wine);padding:30px 34px;background:var(--paper);position:relative}
+.box svg{width:110px;height:auto}
+.box h3{font-size:1.8rem;margin-bottom:6px}
+.box p{margin:0}
+.tag{position:absolute;top:-17px;right:24px;background:var(--paper2);padding:0 10px;transform:rotate(3deg)}
+@media(max-width:760px){.path{grid-template-columns:1fr;gap:28px}.stp::before{display:none}.box{grid-template-columns:1fr;text-align:left}.box svg{width:80px}}
+
+/* join */
+.join{background:var(--paper2);background-image:repeating-linear-gradient(transparent 0 35px,var(--line) 35px 36px);border:1px solid var(--line);padding:56px 48px 56px 88px;position:relative;box-shadow:8px 8px 0 var(--sage)}
+.join::before{content:"";position:absolute;left:60px;top:0;bottom:0;border-left:2px solid var(--wine);opacity:.6}
+.join h2{margin-bottom:20px;background:var(--paper2);display:inline;padding:0 6px 0 0;box-decoration-break:clone}
+.join p{background:var(--paper2);display:inline-block;padding:0 6px 0 0}
+.join .row{margin-top:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.join .hand{background:var(--paper2);padding:0 6px}
+@media(max-width:600px){.join{padding:36px 22px 40px 40px}.join::before{left:20px}}
+
+footer{padding:48px 0 40px;text-align:center;border-top:1px solid var(--line)}
+footer .logo{font-size:1.6rem}
+footer p{margin:6px auto;color:var(--brown);font-size:.95rem}
+footer ul{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;padding:0;margin:18px 0}
+footer ul a{text-decoration:none;font-size:.95rem}footer ul a:hover{color:var(--wine);text-decoration:underline}
+#up{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:1px solid var(--wine);background:var(--paper);color:var(--wine);font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:15}
+#up.v{opacity:1;pointer-events:auto}#up:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap nb">
+  <a class="logo" href="#top">Literature &amp; Languages</a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li><li><a href="#activities">What we do</a></li><li><a href="#plans">Our plans</a></li><li><a href="#join">Get involved</a></li>
+  </ul>
+</div></nav>
+
+<header id="top"><div class="wrap hero">
+  <div>
+    <p class="hand" style="margin:0 0 14px">Amity University Hyderabad</p>
+    <h1>Every story needs a <i>room</i> to be read in.</h1>
+    <p class="lead">The Literature and Languages Club is a student-run corner of campus for readers, writers, speakers, performers and anyone curious about words.</p>
+    <a class="btn" href="#about">Step inside</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 460 330">
+      <ellipse cx="230" cy="312" rx="200" ry="12" fill="#000" opacity=".12"/>
+      <path d="M26 40 Q130 14 230 44 L230 290 Q130 262 26 290Z" fill="#7a2e3b"/>
+      <path d="M434 40 Q330 14 230 44 L230 290 Q330 262 434 290Z" fill="#7a2e3b"/>
+      <path d="M40 34 Q135 10 230 40 L230 280 Q135 252 40 280Z" fill="#fbf6ea" stroke="#c9b894"/>
+      <g stroke="#c9b894" stroke-width="2" fill="none"><path d="M64 80 Q130 64 206 86M64 104 Q130 88 206 110M64 128 Q130 112 206 134M64 152 Q130 136 206 158M64 176 Q130 160 206 182"/></g>
+      <text x="64" y="64" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#7a2e3b"></text>
+      <g class="pg-r"><path d="M230 40 Q325 10 420 34 L420 280 Q325 252 230 280Z" fill="#fbf6ea" stroke="#c9b894"/>
+      <g stroke="#c9b894" stroke-width="2" fill="none"><path d="M254 86Q325 70 396 80M254 110Q325 94 396 104M254 134Q325 118 396 128"/></g>
+      <text x="254" y="66" font-family="Cormorant Garamond,serif" font-style="italic" font-size="22" fill="#56684d"></text>
+      <g transform="translate(330 205)"><circle r="7" fill="#7a2e3b"/><g fill="#7f9272"><ellipse cx="0" cy="-17" rx="6" ry="10"/><ellipse cx="16" cy="-5" rx="6" ry="10" transform="rotate(72 16 -5)"/><ellipse cx="-16" cy="-5" rx="6" ry="10" transform="rotate(-72 -16 -5)"/><ellipse cx="10" cy="14" rx="6" ry="10" transform="rotate(144 10 14)"/><ellipse cx="-10" cy="14" rx="6" ry="10" transform="rotate(-144 -10 14)"/></g><circle r="6" fill="#7a2e3b"/></g></g>
+      <path d="M230 40V290" stroke="#c9b894" stroke-width="2"/>
+      <path d="M196 288 L196 322 L206 312 L216 322 L216 290Z" fill="#7f9272"/>
+    </svg>
+    <div class="note hand n1">a reader’s corner</div>
+    <div class="note hand n2">say it out loud!</div>
+    <div class="note hand n3">all voices welcome</div>
+  </div>
+</div></header>
+
+<main>
+<section id="about"><div class="wrap about">
+  <div>
+    <h2>A welcoming space for words</h2>
+    <p>We’re an inclusive, student-driven club for literature, languages, creative expression and storytelling. You don’t need to be an English major, or confident on a stage.</p>
+    <p>We want to encourage creativity, communication, literary appreciation and real conversation between students.</p>
+    <div class="roles"><span>readers</span><span>writers</span><span>speakers</span><span>performers</span><span>language lovers</span></div>
+  </div>
+  <aside class="mast">
+    <h3>The Coordinators</h3>
+    <dl>
+      <dt>Institution</dt><dd>Amity University Hyderabad</dd>
+      <dt>Student coordinator</dt><dd>Sreshta Namani <small>Proposed</small></dd>
+      <dt>Faculty coordinator</dt><dd>Dr. Dhanya Shankar</dd>
+    </dl>
+  </aside>
+</div></section>
+
+<section id="activities"><div class="wrap">
+  <div class="head"><h2>What we do</h2><p>Activity ideas we’d love to bring to campus. Pick a spine from the shelf.</p></div>
+  <div class="shelf">
+    <div class="spines" role="tablist" aria-label="Club activities" id="spines"></div>
+    <div class="card" id="card" role="tabpanel" aria-live="polite"><h3></h3><p></p><div class="hand"></div></div>
+  </div>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <div class="head"><h2>Our plans</h2><p>We’re starting small and growing at a comfortable pace.</p></div>
+  <div class="path">
+    <div class="stp"><div class="dot">✦</div><h3>First chapter</h3><p>Small internal gatherings. Building participation and getting to know each other.</p></div>
+    <div class="stp"><div class="dot">❦</div><h3>Growing</h3><p>Larger campus-wide activities and literary programmes open to all students.</p></div>
+    <div class="stp"><div class="dot">✎</div><h3>The long view</h3><p>Possibly a literature festival, if the community builds the energy for it.</p></div>
+  </div>
+</div></section>
+
+<section id="join"><div class="wrap">
+  <div class="join">
+    <h2>Come and be part of the story</h2><br>
+    <p>Whether you write every day or haven’t picked up a book in months, there’s a seat for you. Bring what you love, or just come to listen.</p>
+    <div class="row">
+      <a
+          class="btn"
+          href="https://docs.google.com/forms/d/e/1FAIpQLScYAg9l-oDA-WJJL4DBxE7wlnj-06O48uDEqM1ZXGH-bQVAsA/viewform?usp=publish-editor"
+          target="_blank"
+          rel="noopener noreferrer">Join the club
+        </a>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="logo" href="#top">Literature and Languages Club</a>
+  <p>Amity University Hyderabad</p>
+  <ul><li><a href="#about">About</a></li><li><a href="#activities">What we do</a></li><li><a href="#plans">Our plans</a></li><li><a href="#join">Get involved</a></li></ul>
+  <p class="hand" style="font-size:1.3rem">Read. Write. Speak. Repeat.</p>
+</div></footer>
+<button id="up" aria-label="Back to top">↑</button>
+
+<script>
+var A=[
+ ["Poetry readings","#7a2e3b","Read a favourite poem aloud, or share one you wrote. Verse sounds different in a room full of listeners.","read it slowly"],
+ ["Open mic","#56684d","A low-pressure stage for poems, stories, songs or anything you want to say out loud.","no experience needed"],
+ ["Creative writing","#5b4636","Prompts, drafts and gentle feedback, plus storytelling the old-fashioned way.","start with one line"],
+ ["Reading circles","#8a4a3a","Choose a book, read it together and talk about it, ending included.","bring your pencil"],
+ ["Reading corner","#6d7f61","A quiet nook on campus for borrowing, swapping and lingering over books.","a place to pause"],
+ ["Plays & theatre","#4a2f3a","Scenes, staged readings and performances, on stage and behind the curtain.","lights, voices, action"],
+ ["Language play","#9a6a3a","Explore languages through word games, translation and collaborations across interests.","words in many tongues"]
+];
+var sp=document.getElementById('spines'),card=document.getElementById('card');
+var H=[300,260,320,280,240,310,270];
+A.forEach(function(a,i){
+  var b=document.createElement('button');b.className='sp';b.setAttribute('role','tab');b.textContent=a[0];
+  b.style.background=a[1];b.style.height=H[i]+'px';b.onclick=function(){pick(i)};sp.appendChild(b);
+});
+function pick(i){
+  var t=sp.children;for(var k=0;k<t.length;k++)t[k].setAttribute('aria-selected',k==i);
+  card.querySelector('h3').textContent=A[i][0];card.querySelector('p').textContent=A[i][2];card.querySelector('.hand').textContent='— '+A[i][3];
+  card.classList.remove('flip');void card.offsetWidth;card.classList.add('flip');
+}
+pick(0);
+var nav=document.getElementById('nav'),up=document.getElementById('up');
+function sc(){var y=scrollY>30;nav.classList.toggle('s',y);up.classList.toggle('v',scrollY>600)}
+addEventListener('scroll',sc,{passive:true});sc();
+up.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+var m=document.getElementById('menu'),l=document.getElementById('links');
+m.onclick=function(){var o=l.classList.toggle('o');m.setAttribute('aria-expanded',o)};
+l.onclick=function(){l.classList.remove('o');m.setAttribute('aria-expanded',false)};
+document.getElementById('joinbtn').onclick=function(){document.getElementById('joinnote').textContent='add the sign-up link here (see the code comment)'};
+</script>
+</body>
+</html>
